@@ -92,7 +92,7 @@
                             @if($item->status == 'pending')
 
                                 <form action="{{ route('admin.transaksi.approve', $item->id_transaksi) }}" method="POST"
-                                    onsubmit="return confirm('Yakin buku ini disetujui?')">
+                                    onsubmit="return confirm('Yakin buku ini dipinjam dan disetujui?')">
                                     @csrf
                                     @method('PUT')
                                     <button class="bg-green-500 hover:bg-green-700 text-white px-3 py-1 rounded text-xs">
