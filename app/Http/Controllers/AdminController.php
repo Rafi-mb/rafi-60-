@@ -15,7 +15,6 @@ class AdminController extends Controller
         $totalBuku = Buku::count();
         $totalSiswa = Siswa::count();
 
-        // pending + dipinjam dianggap aktif
         $transaksiAktif = Transaksi::whereIn('status', ['pending', 'dipinjam'])->count();
 
         return view('admin.dashboard', compact('totalBuku', 'totalSiswa', 'transaksiAktif'));
@@ -26,6 +25,7 @@ class AdminController extends Controller
         $buku =Buku ::all();
         return view('admin.buku.index', compact ('buku'));
     }
+
 
     public function bukuCreate()
     {
@@ -184,7 +184,6 @@ class AdminController extends Controller
             return back()->with('error','Stok habis');
         }
 
-        // anti duplicate pending/dipinjam
         $exists = Transaksi::where('id_siswa',$request->id_siswa)
             ->where('id_buku',$request->id_buku)
             ->whereIn('status',['pending','dipinjam'])
