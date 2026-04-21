@@ -219,7 +219,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-slate-700 mb-2">Stok</label>
-                            <input type="number" name="stok" x-model="stok"
+                            <input type="number" name="stok" x-model="stok" min="0"
                                 class="w-full px-4 py-3 border border-[#e5d6c7] rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#8B3A2E]/30 focus:border-[#8B3A2E]"
                                 required>
                         </div>
